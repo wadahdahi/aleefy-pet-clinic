@@ -1,0 +1,104 @@
+@import 'tailwindcss';
+
+/* ============================================================
+   Aleefy Pet Clinic theme
+   Brand palette extracted from the Aleefy visual identity.
+
+   Layer 1 (primitive): raw brand colors, named by hue.
+   Layer 2 (semantic): roles the UI actually uses (surface,
+   ink, primary...) mapped onto primitives. Components should
+   only ever reference semantic tokens, so re-skinning the
+   brand = editing layer 1-2 here, nothing else.
+   ============================================================ */
+@theme {
+  /* ---- fonts ---- */
+  --font-sans: 'Nunito', 'Segoe UI', system-ui, Roboto, sans-serif;
+  --font-display: 'Baloo 2', 'Nunito', 'Segoe UI', system-ui, sans-serif;
+
+  /* ---- layer 1: brand primitives ---- */
+  --color-sunny-50: #fffbe8;
+  --color-sunny-100: #fdf4c4;
+  --color-sunny-200: #fbe890;
+  --color-sunny-300: #f9dc5c;
+  --color-sunny-400: #f8d028; /* brand primary */
+  --color-sunny-500: #e6bc10;
+  --color-sunny-600: #b89209;
+
+  --color-sky-50: #e8f8ff;
+  --color-sky-100: #c8efff;
+  --color-sky-200: #8fdcfd;
+  --color-sky-300: #40c4f9;
+  --color-sky-400: #00b0f8; /* brand accent */
+  --color-sky-500: #0090cd;
+  --color-sky-600: #006f9e;
+
+  --color-leaf-50: #f2fbe8;
+  --color-leaf-100: #e0f5c8;
+  --color-leaf-200: #c4ea98;
+  --color-leaf-300: #96da60;
+  --color-leaf-400: #70c830; /* brand secondary */
+  --color-leaf-500: #57a522;
+  --color-leaf-600: #3f7d17;
+
+  --color-cream-50: #fdfdf8;
+  --color-cream-100: #f8f8f0; /* brand background */
+  --color-cream-200: #f0f0e4;
+  --color-cream-300: #e2e1d2;
+  --color-cream-400: #c9c7b6;
+
+  --color-bark-900: #2b2722;
+  --color-bark-700: #4a443c;
+  --color-bark-500: #6f685d;
+  --color-bark-300: #a49d92;
+
+  /* ---- layer 2: semantic roles ---- */
+  --color-primary: var(--color-sunny-400);
+  --color-primary-strong: var(--color-sunny-600);
+  --color-accent: var(--color-sky-400);
+  --color-accent-strong: var(--color-sky-600);
+  --color-secondary: var(--color-leaf-400);
+  --color-secondary-strong: var(--color-leaf-600);
+
+  --color-canvas: var(--color-cream-100);
+  --color-surface: #ffffff;
+  --color-surface-alt: var(--color-cream-50);
+  --color-line: var(--color-cream-300);
+
+  --color-ink: var(--color-bark-900);
+  --color-ink-soft: var(--color-bark-500);
+  --color-on-primary: var(--color-bark-900);
+
+  /* ---- shape & depth ---- */
+  --radius-card: 1.5rem;
+  --shadow-soft: 0 2px 8px rgb(43 39 34 / 0.06);
+  --shadow-lift: 0 14px 34px rgb(43 39 34 / 0.12);
+  --shadow-sunny: 0 12px 28px rgb(248 208 40 / 0.35);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: var(--color-ink);
+    background-color: var(--color-canvas);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100svh;
+    background-image:
+      radial-gradient(1200px 520px at 100% -10%, var(--color-sunny-100) 0%, transparent 60%),
+      radial-gradient(900px 520px at -10% 8%, var(--color-sky-50) 0%, transparent 55%),
+      radial-gradient(700px 420px at 50% 110%, var(--color-leaf-50) 0%, transparent 60%);
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    line-height: 1.12;
+    color: var(--color-ink);
+  }
+
+  ::selection {
+    background: var(--color-sunny-200);
+  }
+}
