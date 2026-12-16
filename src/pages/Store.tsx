@@ -2,7 +2,9 @@ import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { products } from '../data'
 import ProductCard from '../components/ProductCard'
+import ProductThumb from '../components/ProductThumb'
 import { useCart } from '../store/cart-context'
+import { money } from '../lib/format'
 
 export default function Store() {
   const [filter, setFilter] = useState('All')
@@ -12,7 +14,7 @@ export default function Store() {
   const visible = filter === 'All' ? products : products.filter((p) => p.category === filter)
 
   return (
-    <section className="mx-auto grid w-[min(1120px,100%-2.5rem)] gap-8 py-14 lg:grid-cols-[1fr_320px]">
+    <section className="mx-auto grid w-full max-w-[1120px] px-10 sm:px-16 gap-8 py-14 lg:grid-cols-[1fr_320px]">
       <div>
         <div className="mb-8 grid gap-3">
           <span className="w-fit rounded-full bg-leaf-100 px-3 py-1 text-xs font-bold uppercase tracking-wider text-leaf-600">
@@ -38,7 +40,7 @@ export default function Store() {
           ))}
         </div>
 
-        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+        <div className="grid gap-4 sm:grid-cols-2 2xl:grid-cols-3">
           {visible.map((p) => (
             <ProductCard key={p.id} product={p} />
           ))}
@@ -55,19 +57,17 @@ export default function Store() {
         </div>
 
         {lines.length === 0 ? (
-          <p className="text-sm text-ink-soft">Nothing here yet — add a treat or two 🐾</p>
+          <p className="text-sm text-ink-soft">Nothing here yet — add a treat or two.</p>
         ) : (
           <>
             <ul className="grid gap-3">
               {lines.map((line) => (
                 <li key={line.product.id} className="flex items-center gap-3">
-                  <span className="grid h-10 w-10 place-items-center rounded-xl bg-cream-100 text-xl">
-                    {line.product.icon}
-                  </span>
+                  <ProductThumb product={line.product} className="h-10 w-10 text-xl" />
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-sm font-bold">{line.product.name}</p>
                     <p className="text-xs text-ink-soft">
-                      ${line.product.price} × {line.qty}
+                      {money(line.product.price)} × {line.qty}
                     </p>
                   </div>
                   <button
@@ -82,7 +82,7 @@ export default function Store() {
             </ul>
             <div className="mt-5 flex items-center justify-between border-t border-line pt-4">
               <span className="font-bold">Total</span>
-              <span className="font-display text-xl font-bold">${total}</span>
+              <span className="font-display text-xl font-bold">{money(total)}</span>
             </div>
             <button
               onClick={clear}
@@ -92,7 +92,7 @@ export default function Store() {
             </button>
             <Link
               to="/checkout"
-              className="mt-2 block w-full rounded-2xl bg-primary py-3 text-center font-bold text-on-primary shadow-sunny transition hover:bg-sunny-500"
+              className="mt-2 block w-full rounded-2xl bg-primary py-3 text-center font-bold text-on-primary shadow-sunny transition hover:bg-sunny-300"
             >
               Checkout
             </Link>

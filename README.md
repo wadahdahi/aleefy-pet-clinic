@@ -97,7 +97,3 @@ The theme lives in `src/index.css` inside a Tailwind v4 `@theme` block. Two laye
 ## Content & assets
 
 Clinic names, services, product data and stats are placeholder content in `src/data.ts`; product photos come from Wikimedia Commons under their respective licenses (attribution in [`public/products/CREDITS.md`](public/products/CREDITS.md)).
-
-## License
-
-Private project. All rights reserved.

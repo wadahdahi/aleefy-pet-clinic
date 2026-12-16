@@ -1,5 +1,6 @@
 import type { Product } from '../data'
 import { useCart } from '../store/cart-context'
+import { money } from '../lib/format'
 
 export default function ProductCard({ product }: { product: Product }) {
   const { add, lines } = useCart()
@@ -7,7 +8,7 @@ export default function ProductCard({ product }: { product: Product }) {
 
   return (
     <article className="flex flex-col gap-3 rounded-card border border-line bg-surface p-5 shadow-soft transition hover:-translate-y-1 hover:shadow-lift">
-      <div className="relative grid h-36 place-items-center overflow-hidden rounded-2xl bg-cream-100 text-4xl">
+      <div className="relative grid aspect-[4/3] place-items-center overflow-hidden rounded-2xl bg-cream-100 text-4xl">
         {product.image ? (
           <img
             src={product.image}
@@ -31,10 +32,11 @@ export default function ProductCard({ product }: { product: Product }) {
         <h3 className="text-base font-bold leading-snug">{product.name}</h3>
       </div>
       <div className="flex items-center justify-between">
-        <span className="font-display text-lg font-bold">${product.price}</span>
+        <span className="font-display text-lg font-bold">{money(product.price)}</span>
         <button
           onClick={() => add(product)}
-          className="flex items-center gap-2 rounded-2xl bg-primary px-4 py-2 text-sm font-bold text-on-primary shadow-sunny transition hover:bg-sunny-500 active:scale-95"
+          aria-label={`Add ${product.name} to cart`}
+          className="flex items-center gap-2 rounded-2xl bg-primary px-4 py-2 text-sm font-bold text-on-primary shadow-sunny transition hover:bg-sunny-300 active:scale-95"
         >
           Add
           <span className="grid h-5 min-w-5 place-items-center rounded-full bg-on-primary/20 px-1 text-[11px]">

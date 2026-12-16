@@ -1,7 +1,10 @@
 import { useEffect } from 'react'
 import { createPortal } from 'react-dom'
 import { Link } from 'react-router-dom'
+import { ShoppingCart, X } from 'lucide-react'
 import { useCart } from '../store/cart-context'
+import ProductThumb from './ProductThumb'
+import { money } from '../lib/format'
 
 interface CartDrawerProps {
   open: boolean
@@ -50,14 +53,16 @@ export default function CartDrawer({ open, onClose }: CartDrawerProps) {
             className="p-1 text-xl leading-none text-ink-soft hover:text-ink"
             aria-label="Close cart"
           >
-            ✕
+            <X className="h-5 w-5" aria-hidden="true" />
           </button>
         </div>
 
         <div className="flex-1 overflow-y-auto px-5 py-4">
           {lines.length === 0 ? (
             <div className="grid justify-items-center gap-3 py-16 text-center">
-              <span className="text-4xl">🛒</span>
+              <span className="grid h-14 w-14 place-items-center rounded-full bg-cream-200 text-ink-soft">
+                <ShoppingCart className="h-7 w-7" aria-hidden="true" />
+              </span>
               <p className="font-bold">Your cart is empty</p>
               <p className="text-sm text-ink-soft">Add a treat or two from the store.</p>
               <Link
@@ -72,13 +77,11 @@ export default function CartDrawer({ open, onClose }: CartDrawerProps) {
             <ul className="grid gap-3">
               {lines.map((line) => (
                 <li key={line.product.id} className="flex items-center gap-3">
-                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-cream-100 text-xl">
-                    {line.product.icon}
-                  </span>
+                  <ProductThumb product={line.product} />
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-sm font-bold">{line.product.name}</p>
                     <p className="text-xs text-ink-soft">
-                      ${line.product.price} × {line.qty}
+                      {money(line.product.price)} × {line.qty}
                     </p>
                   </div>
                   <div className="flex items-center gap-1.5">
@@ -107,12 +110,12 @@ export default function CartDrawer({ open, onClose }: CartDrawerProps) {
           <div className="border-t border-line px-5 py-4">
             <div className="mb-3 flex items-center justify-between">
               <span className="font-bold">Total</span>
-              <span className="font-display text-xl font-bold">${total}</span>
+              <span className="font-display text-xl font-bold">{money(total)}</span>
             </div>
             <Link
               to="/checkout"
               onClick={onClose}
-              className="block w-full rounded-2xl bg-primary py-3 text-center font-bold text-on-primary shadow-sunny transition hover:bg-sunny-500"
+              className="block w-full rounded-2xl bg-primary py-3 text-center font-bold text-on-primary shadow-sunny transition hover:bg-sunny-300"
             >
               Checkout
             </Link>

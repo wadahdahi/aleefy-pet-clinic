@@ -1,10 +1,10 @@
 import { services } from '../data'
 import ServiceCard from '../components/ServiceCard'
-import { Link } from 'react-router-dom'
+import { LinkButton } from '../components/Button'
 
 export default function Services() {
   return (
-    <section className="mx-auto w-[min(1120px,100%-2.5rem)] py-14">
+    <section className="mx-auto w-full max-w-[1120px] px-10 sm:px-16 py-14">
       <div className="mb-10 grid max-w-2xl gap-3">
         <span className="w-fit rounded-full bg-sunny-100 px-3 py-1 text-xs font-bold uppercase tracking-wider text-sunny-600">
           Services
@@ -26,12 +26,7 @@ export default function Services() {
           <h3 className="text-xl font-bold">Not sure what your pet needs?</h3>
           <p className="text-sm text-ink-soft">Tell us what's up and we'll point you the right way.</p>
         </div>
-        <Link
-          to="/contact"
-          className="rounded-2xl bg-primary px-6 py-3 font-bold text-on-primary shadow-sunny transition hover:bg-sunny-500"
-        >
-          Ask the vet
-        </Link>
+        <LinkButton to="/contact">Ask the vet</LinkButton>
       </div>
     </section>
   )

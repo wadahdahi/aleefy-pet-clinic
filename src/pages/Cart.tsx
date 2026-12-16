@@ -1,11 +1,14 @@
-import { Link } from 'react-router-dom'
+import { ShoppingCart } from 'lucide-react'
+import ProductThumb from '../components/ProductThumb'
+import { LinkButton } from '../components/Button'
 import { useCart } from '../store/cart-context'
+import { money } from '../lib/format'
 
 export default function Cart() {
   const { lines, count, total, add, remove, clear } = useCart()
 
   return (
-    <section className="mx-auto w-[min(1120px,100%-2.5rem)] py-14">
+    <section className="mx-auto w-full max-w-[1120px] px-10 sm:px-16 py-14">
       <div className="mb-8 grid gap-3">
         <span className="w-fit rounded-full bg-sunny-100 px-3 py-1 text-xs font-bold uppercase tracking-wider text-sunny-600">
           Cart
@@ -17,16 +20,13 @@ export default function Cart() {
       </div>
 
       {lines.length === 0 ? (
-        <div className="grid justify-items-start gap-4 rounded-card border border-line bg-surface p-10 shadow-soft">
-          <span className="text-5xl">🛒</span>
+        <div className="mx-auto grid max-w-lg justify-items-center gap-4 rounded-card border border-line bg-surface p-10 text-center shadow-soft">
+          <span className="grid h-16 w-16 place-items-center rounded-full bg-cream-200 text-ink-soft">
+            <ShoppingCart className="h-8 w-8" aria-hidden="true" />
+          </span>
           <h3 className="text-xl font-bold">Nothing in the cart yet</h3>
           <p className="text-sm text-ink-soft">Treats, toys and essentials are waiting in the store.</p>
-          <Link
-            to="/store"
-            className="rounded-2xl bg-primary px-6 py-3 font-bold text-on-primary shadow-sunny transition hover:bg-sunny-500"
-          >
-            Browse the store
-          </Link>
+          <LinkButton to="/store">Browse the store</LinkButton>
         </div>
       ) : (
         <div className="grid gap-8 lg:grid-cols-[1fr_340px]">
@@ -36,13 +36,11 @@ export default function Cart() {
                 key={line.product.id}
                 className="flex items-center gap-4 rounded-card border border-line bg-surface p-4 shadow-soft"
               >
-                <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-cream-100 text-2xl">
-                  {line.product.icon}
-                </span>
+                <ProductThumb product={line.product} className="h-14 w-14 rounded-2xl text-2xl" />
                 <div className="min-w-0 flex-1">
                   <p className="truncate font-bold">{line.product.name}</p>
                   <p className="text-xs text-ink-soft">
-                    {line.product.category} · ${line.product.price} each
+                    {line.product.category} · {money(line.product.price)} each
                   </p>
                 </div>
                 <div className="flex items-center gap-2">
@@ -63,7 +61,7 @@ export default function Cart() {
                   </button>
                 </div>
                 <span className="w-16 text-right font-display text-lg font-bold">
-                  ${line.qty * line.product.price}
+                  {money(line.qty * line.product.price)}
                 </span>
               </li>
             ))}
@@ -91,20 +89,14 @@ export default function Cart() {
             </div>
             <div className="mt-4 flex items-center justify-between border-t border-line pt-4">
               <span className="font-bold">Total</span>
-              <span className="font-display text-2xl font-bold">${total}</span>
+              <span className="font-display text-2xl font-bold">{money(total)}</span>
             </div>
-            <Link
-              to="/checkout"
-              className="mt-4 block w-full rounded-2xl bg-primary py-3 text-center font-bold text-on-primary shadow-sunny transition hover:bg-sunny-500"
-            >
+            <LinkButton to="/checkout" className="mt-4 w-full">
               Proceed to checkout
-            </Link>
-            <Link
-              to="/store"
-              className="mt-2 block w-full rounded-2xl bg-cream-200 py-3 text-center text-sm font-bold text-ink-soft transition hover:text-ink"
-            >
+            </LinkButton>
+            <LinkButton to="/store" variant="secondary" size="sm" className="mt-2 w-full">
               Continue shopping
-            </Link>
+            </LinkButton>
           </aside>
         </div>
       )}

@@ -1,5 +1,6 @@
 export interface Service {
   icon: string
+  image?: string
   title: string
   description: string
 }
@@ -17,41 +18,49 @@ export interface Product {
 export const services: Service[] = [
   {
     icon: '🩺',
+    image: '/services/exam.jpg',
     title: 'Wellness Exams',
     description: 'Full nose-to-tail checkups that catch little issues before they become big ones.',
   },
   {
     icon: '💉',
+    image: '/services/vaccines.jpg',
     title: 'Vaccinations',
     description: 'Core and lifestyle vaccines tailored to your pet’s age and adventures.',
   },
   {
     icon: '🦷',
+    image: '/services/dental.jpg',
     title: 'Dental Care',
     description: 'Gentle cleanings, polishing and extractions for fresher breath and healthier gums.',
   },
   {
     icon: '✂️',
+    image: '/services/grooming.jpg',
     title: 'Grooming & Spa',
     description: 'Bath, trim and pamper sessions that leave tails wagging and coats gleaming.',
   },
   {
     icon: '🏥',
+    image: '/services/surgery.jpg',
     title: 'Surgery & Recovery',
     description: 'Soft-tissue and orthopedic procedures with modern monitoring and cozy aftercare.',
   },
   {
     icon: '🚑',
+    image: '/services/urgent.jpg',
     title: 'Urgent Care',
     description: 'Same-day help for the sneezes, scrapes and scary-moments in between.',
   },
   {
     icon: '🔬',
+    image: '/services/lab.jpg',
     title: 'Lab & Imaging',
     description: 'In-house bloodwork, X-ray and ultrasound for fast, clear answers.',
   },
   {
     icon: '🍎',
+    image: '/services/nutrition.jpg',
     title: 'Nutrition Coaching',
     description: 'Weight, diet and allergy plans built around your pet’s taste and needs.',
   },

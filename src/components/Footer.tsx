@@ -1,9 +1,10 @@
+import { PawPrint } from 'lucide-react'
 import { Link } from 'react-router-dom'
 
 export default function Footer() {
   return (
     <footer className="mt-auto border-t border-line bg-cream-50">
-      <div className="mx-auto grid w-[min(1120px,100%-2.5rem)] gap-8 py-12 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mx-auto grid w-full max-w-[1120px] px-10 sm:px-16 gap-8 py-12 sm:grid-cols-2 lg:grid-cols-4">
         <div className="grid content-start gap-3">
           <img src="/aleefy-logo.png" alt="Aleefy Pet Clinic" className="h-10 w-auto" />
           <p className="text-sm text-ink-soft">
@@ -38,7 +39,10 @@ export default function Footer() {
         </div>
       </div>
       <div className="border-t border-line py-5 text-center text-xs text-ink-soft">
-        © {new Date().getFullYear()} Aleefy Pet Clinic · Made with 🐾
+        <span className="inline-flex items-center gap-1.5">
+          © {new Date().getFullYear()} Aleefy Pet Clinic · Made with
+          <PawPrint className="h-4 w-4 text-accent" aria-hidden="true" />
+        </span>
       </div>
     </footer>
   )

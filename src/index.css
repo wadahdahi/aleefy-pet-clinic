@@ -101,4 +101,11 @@
   ::selection {
     background: var(--color-sunny-200);
   }
+
+  /* Consistent, visible keyboard focus on every interactive element. */
+  :where(a, button, input, textarea, select, [tabindex]):focus-visible {
+    outline: 3px solid var(--color-sky-500);
+    outline-offset: 2px;
+    border-radius: 0.5rem;
+  }
 }

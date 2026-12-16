@@ -1,18 +1,19 @@
+import { HeartHandshake, Sprout, Stethoscope } from 'lucide-react'
 import { stats } from '../data'
 
 const values = [
   {
-    icon: '💛',
+    icon: <HeartHandshake className="h-6 w-6 text-accent-strong" aria-hidden="true" />,
     title: 'Gentle first',
     text: 'Low-stress handling, treats at every step, and a team that speaks pet fluently.',
   },
   {
-    icon: '🧑‍⚕️',
+    icon: <Stethoscope className="h-6 w-6 text-accent-strong" aria-hidden="true" />,
     title: 'Real expertise',
     text: 'Board-level vets, in-house labs and imaging, so answers come fast.',
   },
   {
-    icon: '🌱',
+    icon: <Sprout className="h-6 w-6 text-accent-strong" aria-hidden="true" />,
     title: 'Community roots',
     text: 'A neighborhood clinic that hosts adoption days and free vaccine drives.',
   },
@@ -20,7 +21,7 @@ const values = [
 
 export default function About() {
   return (
-    <section className="mx-auto w-[min(1120px,100%-2.5rem)] py-14">
+    <section className="mx-auto w-full max-w-[1120px] px-10 sm:px-16 py-14">
       <div className="grid items-center gap-10 md:grid-cols-2">
         <div className="grid gap-4">
           <span className="w-fit rounded-full bg-sunny-100 px-3 py-1 text-xs font-bold uppercase tracking-wider text-sunny-600">
@@ -53,7 +54,7 @@ export default function About() {
       <div className="mt-12 grid gap-4 md:grid-cols-3">
         {values.map((v) => (
           <article key={v.title} className="rounded-card border border-line bg-surface p-6 shadow-soft">
-            <div className="mb-3 grid h-12 w-12 place-items-center rounded-2xl bg-cream-100 text-2xl">
+            <div className="mb-3 grid h-12 w-12 place-items-center rounded-2xl bg-cream-100">
               {v.icon}
             </div>
             <h3 className="mb-1 text-lg font-bold">{v.title}</h3>

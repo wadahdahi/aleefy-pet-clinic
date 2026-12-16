@@ -1,7 +1,10 @@
 import { useState, type FormEvent } from 'react'
-import { Link } from 'react-router-dom'
+import { PartyPopper, ShoppingCart } from 'lucide-react'
 import { useCart } from '../store/cart-context'
 import Field from '../components/Field'
+import ProductThumb from '../components/ProductThumb'
+import { Button, LinkButton } from '../components/Button'
+import { money } from '../lib/format'
 
 const initial = {
   name: '',
@@ -29,26 +32,20 @@ export default function Checkout() {
 
   if (placed) {
     return (
-      <section className="mx-auto grid w-[min(1120px,100%-2.5rem)] justify-items-start gap-4 py-20">
-        <span className="text-6xl">🎉</span>
+      <section className="mx-auto grid w-[min(640px,100%-2.5rem)] justify-items-center gap-4 py-20 text-center">
+        <span className="grid h-20 w-20 place-items-center rounded-full bg-sunny-100 text-sunny-600">
+          <PartyPopper className="h-10 w-10" aria-hidden="true" />
+        </span>
         <h1 className="text-[clamp(2rem,5vw,3rem)] font-bold">Order placed!</h1>
         <p className="text-ink-soft">
-          Order <strong className="text-ink">{placed.orderNo}</strong> for ${placed.total} is in.
+          Order <strong className="text-ink">{placed.orderNo}</strong> for {money(placed.total)} is in.
           We’ll email a confirmation and have it ready soon.
         </p>
-        <div className="flex flex-wrap gap-3 pt-2">
-          <Link
-            to="/store"
-            className="rounded-2xl bg-primary px-6 py-3 font-bold text-on-primary shadow-sunny transition hover:bg-sunny-500"
-          >
-            Keep shopping
-          </Link>
-          <Link
-            to="/"
-            className="rounded-2xl border-2 border-cream-300 bg-surface px-6 py-3 font-bold text-ink transition hover:border-accent"
-          >
+        <div className="flex flex-wrap justify-center gap-3 pt-2">
+          <LinkButton to="/store">Keep shopping</LinkButton>
+          <LinkButton to="/" variant="outline">
             Back home
-          </Link>
+          </LinkButton>
         </div>
       </section>
     )
@@ -56,22 +53,19 @@ export default function Checkout() {
 
   if (lines.length === 0) {
     return (
-      <section className="mx-auto grid w-[min(1120px,100%-2.5rem)] justify-items-start gap-4 py-20">
-        <span className="text-5xl">🛒</span>
+      <section className="mx-auto grid w-[min(640px,100%-2.5rem)] justify-items-center gap-4 py-20 text-center">
+        <span className="grid h-20 w-20 place-items-center rounded-full bg-cream-200 text-ink-soft">
+          <ShoppingCart className="h-10 w-10" aria-hidden="true" />
+        </span>
         <h1 className="text-[clamp(2rem,5vw,3rem)] font-bold">Nothing to check out</h1>
         <p className="text-ink-soft">Your cart is empty — add a treat or two first.</p>
-        <Link
-          to="/store"
-          className="rounded-2xl bg-primary px-6 py-3 font-bold text-on-primary shadow-sunny transition hover:bg-sunny-500"
-        >
-          Go to the store
-        </Link>
+        <LinkButton to="/store">Go to the store</LinkButton>
       </section>
     )
   }
 
   return (
-    <section className="mx-auto w-[min(1120px,100%-2.5rem)] py-14">
+    <section className="mx-auto w-full max-w-[1120px] px-10 sm:px-16 py-14">
       <div className="mb-8 grid gap-3">
         <span className="w-fit rounded-full bg-sunny-100 px-3 py-1 text-xs font-bold uppercase tracking-wider text-sunny-600">
           Checkout
@@ -157,12 +151,9 @@ export default function Checkout() {
             />
           </label>
 
-          <button
-            type="submit"
-            className="w-fit rounded-2xl bg-primary px-6 py-3 font-bold text-on-primary shadow-sunny transition hover:bg-sunny-500"
-          >
-            Place order · ${total}
-          </button>
+          <Button type="submit" className="w-fit">
+            Place order · {money(total)}
+          </Button>
         </form>
 
         <aside className="h-fit rounded-card border border-line bg-surface p-6 shadow-soft lg:sticky lg:top-24">
@@ -170,29 +161,24 @@ export default function Checkout() {
           <ul className="grid gap-3">
             {lines.map((line) => (
               <li key={line.product.id} className="flex items-center gap-3">
-                <span className="grid h-9 w-9 place-items-center rounded-xl bg-cream-100 text-lg">
-                  {line.product.icon}
-                </span>
+                <ProductThumb product={line.product} className="h-9 w-9 rounded-xl text-lg" />
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-sm font-bold">{line.product.name}</p>
                   <p className="text-xs text-ink-soft">
-                    ${line.product.price} × {line.qty}
+                    {money(line.product.price)} × {line.qty}
                   </p>
                 </div>
-                <span className="text-sm font-bold">${line.product.price * line.qty}</span>
+                <span className="text-sm font-bold">{money(line.product.price * line.qty)}</span>
               </li>
             ))}
           </ul>
           <div className="mt-4 flex items-center justify-between border-t border-line pt-4">
             <span className="font-bold">Total ({count})</span>
-            <span className="font-display text-xl font-bold">${total}</span>
+            <span className="font-display text-xl font-bold">{money(total)}</span>
           </div>
-          <Link
-            to="/cart"
-            className="mt-4 block w-full rounded-2xl bg-cream-200 py-2.5 text-center text-sm font-bold text-ink-soft transition hover:text-ink"
-          >
+          <LinkButton to="/cart" variant="secondary" size="sm" className="mt-4 w-full">
             Edit cart
-          </Link>
+          </LinkButton>
         </aside>
       </div>
     </section>
