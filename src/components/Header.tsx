@@ -33,7 +33,7 @@ export default function Header() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-line/70 bg-cream-50/85 backdrop-blur">
-      <div className="mx-auto flex w-full max-w-[1120px] px-10 sm:px-16 items-center justify-between gap-4 py-3">
+      <div className="mx-auto flex w-full px-10 sm:px-16 items-center justify-between gap-4 py-3">
         <Link to="/" className="flex items-center" onClick={() => setOpen(false)}>
           <img src="/aleefy-logo.png" alt="Aleefy Pet Clinic" className="h-11 w-auto" />
         </Link>

@@ -11,7 +11,7 @@ export default function Home() {
     <>
       {/* hero */}
       <section className="relative overflow-hidden">
-        <div className="mx-auto grid w-full max-w-[1120px] px-10 sm:px-16 items-center gap-10 py-14 md:grid-cols-2 md:py-20">
+        <div className="mx-auto grid w-full max-w-[1120px] px-10 sm:px-16 items-center gap-2 py-14 md:grid-cols-2 md:py-20">
           <div className="grid gap-6">
             <span className="inline-flex w-fit items-center gap-2 rounded-full bg-leaf-100 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-leaf-600">
               <PawPrint className="h-4 w-4" aria-hidden="true" />
@@ -39,7 +39,7 @@ export default function Home() {
             {/* one transparent dog + cat photo, no frame or background */}
             <div className="relative flex items-end justify-center">
               <img
-                src="/hero/pets.png"
+                src="/hero/cat-dog-being-affectionate-showing-love-towards-each-other.webp"
                 alt=""
                 className="w-full drop-shadow-[0_18px_24px_rgba(58,43,24,0.15)]"
               />

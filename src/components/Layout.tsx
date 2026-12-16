@@ -13,7 +13,7 @@ export default function Layout() {
   return (
     <div className="flex min-h-svh flex-col">
       <Header />
-      <main className="flex-1">
+      <main className="flex-1 xl:px-20">
         <Outlet />
       </main>
       <Footer />
